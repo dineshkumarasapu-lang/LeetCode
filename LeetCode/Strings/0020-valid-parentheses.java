@@ -1,0 +1,33 @@
+// LeetCode: Valid Parentheses
+// URL: https://leetcode.com/problems/valid-parentheses/
+// Difficulty: Easy
+// Synced by CodeSync AI
+
+class Solution {
+    public boolean isValid(String s) {
+        char[] stack=new char[s.length()];
+        int top=-1;
+
+        for(int i=0;i<s.length();i++){
+            char ch=s.charAt(i);
+
+            if(ch=='(' || ch=='[' || ch=='{'){
+                stack[++top]=ch;
+            }else{
+                if(top==-1){
+                    return false;
+                }
+
+                char c=stack[top];
+
+                if(c=='(' && ch==')' || c=='[' && ch==']' || c=='{' && ch=='}'){
+                    top--;
+                }else{
+                    return false;
+                }
+            }
+        }
+
+        return top==-1;
+    }
+}
